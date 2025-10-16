@@ -1,0 +1,40 @@
+.app-header{
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  min-height: 72px; /* increase header height */
+  background: transparent;
+}
+.logo{
+  color: var(--text);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  text-decoration: none; /* ensure link doesn't show underline */
+  cursor: pointer; /* show pointer to indicate clickability */
+}
+
+/* Prevent any hover visual change on the logo link */
+.logo:hover,
+.logo:active,
+.logo:focus{
+  text-decoration: none;
+  color: var(--text);
+
+}
+.header-actions{ display: flex; gap: 10px; }
+
+@media (min-width: 900px) {
+  .app-header{
+    padding: 22px 32px;
+    min-height: 88px;
+  }
+
+  .logo{
+    font-size: 1.75rem;
+  }
+}

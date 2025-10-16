@@ -1,0 +1,103 @@
+.detail {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+
+}
+.detail-body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  /* On larger screens center the whole detail block (image + details) in the viewport */
+  .detail {
+    /* make the section take enough height to center within the viewport without overlapping header */
+    display: flex;
+    align-items: center; /* vertical center */
+    justify-content: center; /* horizontal center */
+    min-height: calc(100vh - 140px);
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .detail-body {
+    grid-template-columns: 1fr 1.1fr;
+    width: 100%;
+    max-width: 1000px; /* keeps centered block narrower on very wide screens */
+    gap: 24px;
+  }
+}
+.detail-left {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.detail-avatar {
+  width: clamp(220px, 40vw, 520px);
+  height: clamp(220px, 40vw, 520px);
+  border-radius: 50%;
+  object-fit: cover;
+  background: #ffffff;
+  border: 2px solid var(--border-glass);
+}
+.detail-avatar.placeholder {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+  background: #0f172a33;
+  border: 2px dashed #6b7280;
+}
+.detail-avatar.placeholder .plus {
+  font-size: 42px;
+  line-height: 1;
+}
+.detail-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--text);
+  font-size: 1rem; /* base readable size */
+  line-height: 1.6;
+}
+.detail-name {
+  margin: 0 0 8px;
+  font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: 0.2px;
+}
+
+/* Style the primary button inside the detail page */
+.detail .btn-primary {
+  background: #cd9f12ff;
+  color: #0b0b0b;
+  border-color: transparent;
+}
+.detail .btn-primary:hover {
+  background: #c2920eff;
+}
+
+/* Make the inner detail content scroll only when it overflows the viewport.
+   We reserve some space for the sticky header so the inner container's max-height
+   is the viewport height minus that reserved area. On larger screens we reserve
+   a bit more to match the layout's centering space used elsewhere. */
+.detail-inner{
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch; /* smooth scrolling on iOS */
+  /* small padding-right so the scrollbar doesn't overlap content visually */
+  padding-right: 6px;
+}
+
+@media (min-width: 900px) {
+  .detail-inner{
+    max-height: calc(100vh - 140px);
+  }
+
+  /* Slightly larger body text on desktop for readability */
+  .detail-right{ font-size: 1.05rem; line-height: 1.7; gap: 14px; }
+}

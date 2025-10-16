@@ -1,0 +1,148 @@
+/* CSS Reset + Base */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html, body, #root { height: 100%; width: 100%; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height: 1.6;
+  color: #f7f7f7;
+  background: transparent;
+  overflow: auto; /* allow page scroll */
+  overflow-x: hidden; /* prevent horizontal scroll */
+}
+
+/* Hide scrollbars */
+html {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+html::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+:root{
+  --bg-glass: rgba(255,255,255,0.08);
+  --bg-glass-strong: rgba(255,255,255,0.12);
+  --border-glass: rgba(255,255,255,0.18);
+  --text: #f7f7f7;
+  --muted: #c9c9c9;
+  --brand: #8ab4ff;
+  --brand-strong: #5b8dff;
+  --surface: rgba(13, 17, 23, 0.6);
+  --shadow: 0 10px 30px rgba(0,0,0,0.25);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --space: 20px;
+}
+
+/* Shell and scrolling */
+.app-shell {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  min-width: 100vw;
+  display: flex;
+  flex-direction: column;
+}
+.app-main {
+  flex: 1 1 auto;
+  overflow-y: auto;            /* allow page scroll */
+  padding: 16px;
+  -webkit-overflow-scrolling: touch; /* enable smooth touch scrolling on iOS */
+  touch-action: pan-y; /* allow vertical touch panning */
+  overscroll-behavior: auto;
+  position: relative; /* ensure it can receive scroll events above background */
+}
+
+/* Header */
+.app-header{
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: transparent;
+  border-bottom: none;
+}
+.header-actions{ display: flex; gap: 10px; }
+
+/* Buttons */
+.btn {
+  appearance: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+.btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.btn-primary{
+  background: var(--brand);
+  color: #0b1020;
+  border-color: transparent;
+}
+.btn-primary:hover{ background: var(--brand-strong); }
+
+.btn-outline{
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border-glass);
+}
+.btn-outline:hover{
+  background: var(--bg-glass);
+}
+
+.btn-ghost{
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border-glass);
+}
+.btn-ghost:hover{ background: var(--bg-glass); color: #cd9f12ff; }
+
+.btn-white{
+  background: #ffffff;
+  color: #111827;
+  border-color: #e5e7eb;
+}
+.btn-white:hover{ background: #f3f4f6; }
+.w-100{ width: 100%; }
+
+/* Keep old classes mapped where used (for compatibility) */
+.user-detail-container{ padding: 0; }
+.user-detail-profile-image{ display: none; }
+
+/* Custom scrollbar (yellow) for scrollable containers */
+.app-main,
+.results {
+  /* Firefox */
+  scrollbar-width: thin;
+  scrollbar-color: #ffd600 rgba(255,255,255,0.04);
+}
+
+/* Webkit-based browsers */
+.app-main::-webkit-scrollbar,
+.results::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+.app-main::-webkit-scrollbar-track,
+.results::-webkit-scrollbar-track {
+  background: transparent;
+}
+.app-main::-webkit-scrollbar-thumb,
+.results::-webkit-scrollbar-thumb {
+  background: #ffd600; /* yellow */
+  border-radius: 999px;
+  border: 3px solid transparent; /* creates padding around thumb */
+  background-clip: padding-box;
+}
+.app-main::-webkit-scrollbar-thumb:hover,
+.results::-webkit-scrollbar-thumb:hover {
+  background: #ffcf33;
+}

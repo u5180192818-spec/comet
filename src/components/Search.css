@@ -1,0 +1,75 @@
+.home {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  
+  align-items: flex-start; 
+}
+.question {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 800;
+  margin: 10px 0 20px;  
+  color: var(--text);
+}
+.search-bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+    width: 100%;
+}
+
+/* Desktop / Laptop adjustments: left align the home content and increase heading size */
+@media (min-width: 900px) {
+  .home {
+    align-items: flex-start; /* left align horizontally */
+  
+    height: calc(100vh - 72px);
+    justify-content: center; /* keep vertical centering */
+    text-align: left;
+  }
+
+  .question {
+    font-size: clamp(6rem, 3.5vw, 4rem);
+    margin: 0 0 20px 0;
+    text-align: left;
+  }
+
+  .search-bar {
+    margin: 0 0 16px 0;
+    width: 100%;
+
+  }
+  
+}
+.search-input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 1rem;
+  border: 1px solid var(--border-glass);
+  border-radius: 12px;
+  background: var(--bg-glass);
+  color: var(--text);
+  backdrop-filter: blur(10px);
+}
+.search-input::placeholder {
+  color: var(--muted);
+}
+.search-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Make the Search button yellow when it's the primary button inside the search bar */
+.search-bar .btn-primary {
+  background: #cd9f12ff;
+  color: #0b0b0b;
+  border-color: transparent;
+}
+.search-bar .btn-primary:hover {
+  background: #cd9f12ff;
+}

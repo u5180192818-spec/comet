@@ -1,0 +1,56 @@
+.user-card{
+  background: var(--bg-glass);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 12px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+  min-height: 260px;
+  transition: transform .18s ease, background .2s ease, border-color .2s ease;
+}
+.user-card:hover{
+  transform: translateY(-3px);
+  background: var(--bg-glass-strong);
+  border-color: rgba(255,255,255,0.25);
+}
+.user-avatar{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.user-avatar img{
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255,255,255,0.35);
+}
+.avatar-fallback{
+  width: 72px; height: 72px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #111827;
+  color: #e5e7eb;
+  border: 2px dashed rgba(255,255,255,0.25);
+  font-weight: 700;
+}
+.user-info{ color: var(--muted); }
+.user-name{
+  margin: 4px 0 6px;
+  color: var(--text);
+  font-size: 1.05rem;
+}
+.user-teach, .user-learn{ margin: 4px 0; }
+.accent{ color: var(--brand); }
+
+/* Style the View Details button inside the user card */
+.user-card .btn-outline{
+  background: #cd9f12ff; /* requested color */
+  color: #0b0b0b;
+  border-color: transparent;
+}
+.user-card .btn-outline:hover{
+  background: #c2920eff;
+}
